@@ -1,29 +1,97 @@
-.grid{
+/* =========================================================
+   GRID — Liste des cartes Pokémon
+   ========================================================= */
+.grid {
     display: grid;
     margin: 0 120px;
     grid-template-columns: repeat(5, 1fr);
     grid-column-gap: 40px;
     grid-row-gap: 40px;
-
 }
-.card{
+
+
+
+/* =========================================================
+   CARTES
+   ========================================================= */
+.card {
     column-span: 1;
     border: 1px solid black;
     border-radius: 10px;
     padding: 10px;
     background-color: grey;
-
 }
 
-.card__types{
-    list-style: none
-}
-
-.card__image{
+.card__image {
     width: 150px;
 }
-.card__types{
+
+.card__types {
+    list-style: none;
     display: flex;
     flex-direction: row;
     gap: 8px;
 }
+
+
+
+/* =========================================================
+   PANNEAU DÉTAILS (side panel)
+   ========================================================= */
+.pokemon__details {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+
+    width: 50vw;
+    background-color: #fafafa;
+    border-radius: 24px;
+    border: solid #fafafb 1px;
+    box-shadow: 7px 7px 17px -6px #000000;
+    padding: 40px;
+
+    overflow: hidden;
+
+    /* HAUTEUR DYNAMIQUE ANIMÉE */
+    max-height: fit-content;
+    opacity: 0;
+
+    transition:
+            opacity 200ms ease,
+            transform 250ms ease;
+
+    transform: translateY(100%);
+}
+
+.pokemon__details.details__active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+
+
+
+/* =========================================================
+   BOUTON FERMER
+   ========================================================= */
+.btn__close {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+
+
+/* =========================================================
+   COULEURS (issues de Pokémon Species)
+   ========================================================= */
+.black  { background-color: #282427; }
+.red    { background-color: #cc322a; }
+.blue   { background-color: #3d7dca; }
+.brown  { background-color: #8d6e5a; }
+.gray   { background-color: #919aa2; }
+.green  { background-color: #77ba44; }
+.pink   { background-color: #ff9cac; }
+.purple { background-color: #655bbb; }
+.white  { background-color: #eeebd9; }
+.yellow { background-color: #ffcb05; }

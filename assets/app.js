@@ -1,148 +1,321 @@
 "use strict";
-//version then
+
+/* =========================================================
+   VARIABLES & CONSTANTES
+   ========================================================= */
+
 const pokemonInput = document.querySelector("#research__pokemon");
 const pokemonBtn = document.querySelector(".research__pokemon-btn");
 
+const previousBtn = document.querySelector(".previous");
+const nextBtn = document.querySelector(".next");
+
 const grid = document.querySelector(".grid");
-const cardNode = document.querySelector(".card");
-const nomNode = document.querySelector(".card__name");
-const tailleNode = document.querySelector(".taille");
-const poidNode = document.querySelector(".poid");
-const typeNode = document.querySelector(".card__types");
-const imageNode = document.querySelector(".card__image");
-const btnNode = document.querySelectorAll(".card__btn");
+let pokemonSideDetails = document.querySelector(".pokemon__details");
+
+let detailsImage = document.querySelector(".details__image");
+const closeBtn = document.querySelector(".btn__close");
+
+let cardNode = document.querySelector(".card");
+let nomNode = document.querySelector(".card__name");
+let heightNode = document.querySelector(".details__height");
+let weightNode = document.querySelector(".details__weight");
+let typesList = document.querySelector(".card__types");
+let imageNode = document.querySelector(".card__image");
+let detailsList = document.querySelector(".details__list");
+let color = document.querySelector(".color");
+
+let statsList = document.querySelector(".stats__list");
+let statsEl = document.querySelector(".stats__el");
+
+let abilitiesList = document.querySelector(".abilities__list");
+let abilitiesEl = document.querySelector(".abilities__el");
 
 const limit = 20;
-const offset = 20;
+let offset = 0;
 
-// pokemonBtn.addEventListener("click", () => {
-//     console.log(pokemonInput.value)
-//     fetch("https://pokeapi.co/api/v2/pokemon/" + pokemonInput.value).then((response) => { //Dans les paramètre du then, on met la réponse
-//         console.log(response);
-//
-//         if (response.ok) {
-//             //transformer la réponse en json
-//             response.json().then((data) => {
-//
-//                 //Nettoyage de l'image précédente
-//                 //imageNode.innerHTML = ""; torp agressif, enlève notre texte
-//                 const old_pic = imageNode.querySelectorAll("img")
-//                 old_pic.forEach((oldSprites) => {
-//                     oldSprites.remove();
-//                 })
-//
-//                 const img = document.createElement("img");
-//                 img.src = data.sprites.front_default;
-//                 imageNode.appendChild(img);
-//
-//
-//                 console.log(data);
-//                 console.log(data.types);
-//                 console.log(nomNode);
-//
-//
-//                 nomNode.textContent = data.name;
-//                 tailleNode.textContent = data.height;
-//                 poidNode.textContent = data.weight;
-//                 typeNode.textContent = ""
-//                 for (let i = 0; i < data.types.length; i++) {
-//                     console.log(data.types[i]);
-//                     console.log(data.types[i].type);
-//                     console.log(data.types[i].type.name);
-//                     typeNode.textContent += data.types[i].type.name + ", ";
-//                 }
-//                 console.log(data.name)
-//             })
-//
-//
-//         }
-//     })
-// })
+let url =
+    "https://pokeapi.co/api/v2/pokemon/?offset=" +
+    offset +
+    "&limit=" +
+    limit;
+
+const colorTab = [
+    "black", "red", "blue", "brown", "gray",
+    "green", "pink", "purple", "white", "yellow"
+];
+
+/* =========================================================
+   FONCTION : Récupérer la liste des pokémons
+   ========================================================= */
+
+async function recupereListePokemon() {
+
+    const response = await fetch(url);
+
+    if (response.ok) {
+        const data = await response.json();
+
+        for (const pokemons of data.results) {
+
+            const pokeResponse = await fetch(pokemons.url);
+            const pokeData = await pokeResponse.json();
 
 
-// pokemonBtn.addEventListener("click", async () => {
-//     console.log("tqt")
-// })
-async function recupreListePokemon(){
-    for(let i = 0; i < limit; i++) {
-        const response = await fetch("https://pokeapi.co/api/v2/pokemon/"+i);
-        if (response.ok) {
-            const data = await response.json();
+            /* ----- Création des éléments ------ */
 
-            //création des carte et ajout du contenu des cartes
-            let card = document.createElement("div");
-            let cardName = document.createElement("h2");
-            let picture = document.createElement("img");
-            let typesList  = document.createElement("ul");
-            let detailsBtn = document.createElement("button");
+            cardNode = document.createElement("div");
+            nomNode = document.createElement("h2");
+            imageNode = document.createElement("img");
+            typesList = document.createElement("ul");
 
-            //ajout des classes de chaque éléments
-            card.classList.add("card");
-            picture.classList.add("card__image");
-            cardName.classList.add("card__name");
+            /* ----- Ajout des classes ------ */
+
+            cardNode.classList.add("card");
+            imageNode.classList.add("card__image");
             typesList.classList.add("card__types");
-            detailsBtn.classList.add("card__btn");
+
+            /* ----- Bouton détails ------ */
+
+            let btnNode = document.createElement("button");
+            btnNode.classList.add("card__btn");
 
 
-            //ajouter les cartes à la grid
-            grid.appendChild(card);
+            /* ----- Insertion dans la grid ------ */
 
-            //association du contenu au bonnes balises
-            cardName.textContent = data.name;
-            picture.src = data.sprites.other["official-artwork"].front_default;
-            detailsBtn.textContent = "Détails";
+            grid.appendChild(cardNode);
 
-            //ajout des éléments à la cartes
-            card.appendChild(cardName);
-            card.appendChild(picture);
-            card.appendChild(typesList);
+            /* ----- Remplissage contenu ------ */
 
-            //récupération des types et créations de liste pour les afficher
-            for (let n = 0; n < data.types.length; n++) {
+            nomNode.textContent = pokeData.name;
+            imageNode.src =
+                pokeData.sprites.other["official-artwork"].front_default;
+            btnNode.textContent = "Détails";
+
+
+            /* ----- Append final sur la carte ------ */
+
+            cardNode.appendChild(nomNode);
+            cardNode.appendChild(imageNode);
+            cardNode.appendChild(typesList);
+
+
+            /* ----- Ajout types ------ */
+
+            for (let n = 0; n < pokeData.types.length; n++) {
                 let typesEl = document.createElement("li");
-                typesEl.classList.add("card__types-el");
+                typesEl.classList.add("cardNode__types-el");
 
+                typesEl.textContent = pokeData.types[n].type.name;
                 typesList.appendChild(typesEl);
-                typesEl.textContent = data.types[n].type.name;
-                console.log(data.types[n].type.name);
             }
 
-            card.appendChild(detailsBtn);
-            detailsBtn.id = cardName.textContent;
 
-            detailsBtn.addEventListener("click", () => {
-                async function showPokemonDetails(){
-                    const detailsResponse = await fetch("https://pokeapi.co/api/v2/pokemon/"+detailsBtn.id);
+            /* ----- Gestion du bouton détail ------ */
 
-                    if (detailsResponse.ok) {
-                        //data des détails et le mettre dans le json
-                        const detailsData = await detailsResponse.json();
-                        console.log(detailsData);
+            btnNode.id = pokeData.name;
 
-                    }
-                }
-                showPokemonDetails()
-            })
+            btnNode.addEventListener("click", (e) => {
+                e.stopPropagation(); //empêche l'écouteur d'évènement de remonter jusqu'à document ou window, car les event remonte jusqu'au parent les plus haut, et j'empêche que l'evenement se produise là bas pour pouvoir fermer ma modale quand je clique en dehors de la fenêtre
+                pokemonSideDetails.classList.add("details__active");
+                colorPokemon(btnNode.id);
+                showPokemonDetails(btnNode.id);
+            });
+
+            cardNode.appendChild(btnNode);
         }
-
     }
+}
 
+recupereListePokemon();
+
+
+/* =========================================================
+   FONCTION : Appliquer la couleur selon le species
+   ========================================================= */
+
+async function colorPokemon(id) {
+
+    const colorResponse = await fetch(
+        "https://pokeapi.co/api/v2/pokemon-species/" + id
+    );
+
+    if (colorResponse.ok) {
+        const colorData = await colorResponse.json();
+
+        color = document.createElement("div");
+        color.textContent = colorData.color.name;
+
+        pokemonSideDetails.classList.remove(...colorTab);
+        pokemonSideDetails.classList.add(color.textContent);
+    }
 }
 
 
-//récupération des différentes couleurs de pokeapi
+/* =========================================================
+   FONCTION : Afficher les détails d'un Pokémon
+   ========================================================= */
 
-let colorTab = [];
-let colorNonSorted = [];
-for(let i = 0 ; i<50 ; i++){
-    fetch("https://pokeapi.co/api/v2/pokemon-color").then((response) => {
-        if(response.ok){
-            response.json().then((dataColor) => {
-                console.log(dataColor);
-            })
+async function showPokemonDetails(id) {
+
+    const detailsResponse = await fetch(
+        "https://pokeapi.co/api/v2/pokemon/" + id
+    );
+
+    if (detailsResponse.ok) {
+
+        /* ----- Nettoyer sauf le bouton close ------ */
+
+        while (pokemonSideDetails.lastChild !== closeBtn) {
+            pokemonSideDetails.removeChild(pokemonSideDetails.lastChild);
         }
-    })
+
+
+        /* ----- Charger data ------ */
+
+        const detailsData = await detailsResponse.json();
+        console.log(detailsData);
+
+
+        /* ----- Création des éléments ------ */
+
+        detailsList = document.createElement("ul");
+        abilitiesList = document.createElement("ul");
+        abilitiesEl = document.createElement("li");
+
+        weightNode = document.createElement("li");
+        heightNode = document.createElement("li");
+
+        detailsImage = document.createElement("img");
+
+
+        /* ----- Ajout classes ------ */
+
+        detailsImage.classList.add("details__image");
+        detailsList.classList.add("details__list");
+        abilitiesList.classList.add("abilities__list");
+
+        weightNode.classList.add("details__weight");
+        heightNode.classList.add("details__height");
+
+
+        /* ----- Remplissage contenu ------ */
+
+        detailsImage.src =
+            detailsData.sprites.other.showdown.front_default;
+
+        weightNode.textContent = detailsData.weight;
+        heightNode.textContent = detailsData.height;
+
+
+        /* ----- Append HTML ------ */
+
+        pokemonSideDetails.appendChild(detailsImage);
+
+        pokemonSideDetails.appendChild(detailsList);
+        detailsList.appendChild(heightNode);
+        detailsList.appendChild(weightNode);
+
+        pokemonSideDetails.appendChild(abilitiesList);
+
+
+        /* ----- Abilities ------ */
+
+        for (let n = 0; n < detailsData.abilities.length; n++) {
+            abilitiesEl = document.createElement("li");
+            abilitiesEl.classList.add("abilities__el");
+
+            abilitiesEl.textContent =
+                detailsData.abilities[n].ability.name;
+
+            abilitiesList.appendChild(abilitiesEl);
+        }
+
+
+        /* ----- Stats ------ */
+
+        for (let n = 0; n < detailsData.stats.length; n++) {
+            statsEl = document.createElement("li");
+            statsEl.classList.add("stats__el");
+
+            statsEl.textContent =
+                detailsData.stats[n].base_stat +
+                " " +
+                detailsData.stats[n].stat.name;
+
+            abilitiesList.appendChild(statsEl);
+        }
+    }
 }
 
-recupreListePokemon()
 
+/* =========================================================
+   ÉVÈNEMENTS : Fermeture du panneau de détails
+   ========================================================= */
+function closeModal (){
+
+        while (pokemonSideDetails.lastChild !== closeBtn) {
+            pokemonSideDetails.removeChild(pokemonSideDetails.lastChild);
+        }
+
+        pokemonSideDetails.classList.remove("details__active");
+}
+
+closeBtn.addEventListener("click", () => {
+    closeModal ()
+});
+
+window.addEventListener("keydown", (e) => {
+    closeModal ()
+});
+
+document.addEventListener("click", (e) => {
+    // Vérifie si la modal est ouverte
+    if (pokemonSideDetails.classList.contains("details__active")) {
+        // Si le clic n'est pas à l'intérieur de la modal
+        if (!pokemonSideDetails.contains(e.target)) {
+            closeModal();
+        }
+    }
+});
+
+
+
+
+/* =========================================================
+   ÉVÈNEMENTS : Pagination (Next / Previous)
+   ========================================================= */
+
+nextBtn.addEventListener("click", () => {
+
+    while (grid.firstChild) grid.removeChild(grid.firstChild);
+
+    offset += 20;
+
+    url =
+        "https://pokeapi.co/api/v2/pokemon/?offset=" +
+        offset +
+        "&limit=" +
+        limit;
+
+    recupereListePokemon();
+});
+
+
+previousBtn.addEventListener("click", () => {
+
+    if (offset >= 20) {
+
+        while (grid.firstChild) grid.removeChild(grid.firstChild);
+
+        offset -= 20;
+
+        url =
+            "https://pokeapi.co/api/v2/pokemon/?offset=" +
+            offset +
+            "&limit=" +
+            limit;
+
+        recupereListePokemon();
+    }
+});
