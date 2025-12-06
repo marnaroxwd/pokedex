@@ -1,0 +1,29 @@
+.grid{
+    display: grid;
+    margin: 0 120px;
+    grid-template-columns: repeat(5, 1fr);
+    grid-column-gap: 40px;
+    grid-row-gap: 40px;
+
+}
+.card{
+    column-span: 1;
+    border: 1px solid black;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: grey;
+
+}
+
+.card__types{
+    list-style: none
+}
+
+.card__image{
+    width: 150px;
+}
+.card__types{
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
