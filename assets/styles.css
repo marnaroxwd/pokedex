@@ -1,4 +1,39 @@
 /* =========================================================
+   FONTS
+   ========================================================= */
+@font-face {
+    font-family: "Lato";
+    src: url("./Lato-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Generica";
+    src: url("./Generica.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    font-family: "Lato", sans-serif;
+    background-image: url("./1039170.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Generica", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+/* =========================================================
    GRID — Liste des cartes Pokémon
    ========================================================= */
 .grid {
@@ -8,7 +43,6 @@
     grid-column-gap: 40px;
     grid-row-gap: 40px;
 }
-
 
 
 /* =========================================================
@@ -21,18 +55,41 @@
     padding: 10px;
     background-color: grey;
 }
-
+.card h2{
+    justify-self: center;
+}
 .card__image {
     width: 150px;
+    display: flex;
+    margin: 0 auto;
 }
+.card__btn{
+    font-family: "Lato", sans-serif;
+    background-color: #008898;
+    color: #a5ff9e;
+    border: solid 2px  #a5ff9e;
+    border-radius: 24px;
 
+    padding: 8px 12px;
+}
+.card__btn:hover{
+    cursor: pointer;
+
+}
 .card__types {
     list-style: none;
     display: flex;
     flex-direction: row;
+    justify-content: center;
     gap: 8px;
-}
 
+}
+.card__types-el{
+    line-height: 1;
+    padding: 8px 12px;
+    border: 1px solid black;
+    border-radius: 24px;
+}
 
 
 /* =========================================================
@@ -40,7 +97,7 @@
    ========================================================= */
 .pokemon__details {
     position: fixed;
-    right: 0;
+    left: 50%;                /* centrer horizontalement */
     bottom: 0;
 
     width: 50vw;
@@ -60,15 +117,13 @@
             opacity 200ms ease,
             transform 250ms ease;
 
-    transform: translateY(100%);
+    transform: translateX(-50%) translateY(100%);
 }
 
 .pokemon__details.details__active {
-    transform: translateY(0);
+    transform: translateX(-50%) translateY(0);
     opacity: 1;
 }
-
-
 
 
 /* =========================================================
@@ -81,17 +136,107 @@
 }
 
 
-
 /* =========================================================
    COULEURS (issues de Pokémon Species)
    ========================================================= */
 .black  { background-color: #282427; }
-.red    { background-color: #cc322a; }
-.blue   { background-color: #3d7dca; }
-.brown  { background-color: #8d6e5a; }
-.gray   { background-color: #919aa2; }
+.red    { background-color: #ed442c; }
+.blue   { background-color: #8bacf6; }
+.brown  { background-color: #946a5a; }
+.gray   { background-color: #313131; }
 .green  { background-color: #77ba44; }
-.pink   { background-color: #ff9cac; }
-.purple { background-color: #655bbb; }
+.pink   { background-color: #ffb4d5; }
+.purple { background-color: #9c5ab4; }
 .white  { background-color: #eeebd9; }
-.yellow { background-color: #ffcb05; }
+.yellow { background-color: #f6e652; }
+
+.black__blur {
+    background: rgba(40, 36, 39, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(40, 36, 39, 0.3);
+}
+
+.red__blur {
+    background: rgba(237, 68, 44, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(237, 68, 44, 0.3);
+}
+
+.blue__blur {
+    background: rgba(139, 172, 246, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(139, 172, 246, 0.3);
+}
+
+.brown__blur {
+    background: rgba(148, 106, 90, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(148, 106, 90, 0.3);
+}
+
+.gray__blur {
+    background: rgba(49, 49, 49, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(49, 49, 49, 0.3);
+}
+
+.green__blur {
+    background: rgba(119, 186, 68, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(119, 186, 68, 0.3);
+}
+
+.pink__blur {
+    background: rgba(255, 180, 213, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 180, 213, 0.3);
+}
+
+.purple__blur {
+    background: rgba(156, 90, 180, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(156, 90, 180, 0.3);
+}
+
+.white__blur {
+    background: rgba(238, 235, 217, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(238, 235, 217, 0.3);
+}
+
+.yellow__blur {
+    background: rgba(246, 230, 82, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(246, 230, 82, 0.3);
+}
+
